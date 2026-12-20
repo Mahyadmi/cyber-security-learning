@@ -1,0 +1,320 @@
+{
+  "repo": "cyber-security-learning",
+  "title": "Cyber Security",
+  "brand": "Cyber Security",
+  "intro": "Work through defensive investigations, design access controls and practise responding to incidents with fictional evidence.",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "Risk assessment",
+      "slug": "week-01-risk-assessment",
+      "skills": [
+        {
+          "name": "Asset",
+          "definition": "Something the organisation depends on, including data and service availability.",
+          "example": "The appointment history needed to run tomorrow’s clinic"
+        },
+        {
+          "name": "Threat",
+          "definition": "An event or actor capable of causing harm to an asset.",
+          "example": "A failed disk makes the laptop unusable"
+        },
+        {
+          "name": "Control",
+          "definition": "A measure that changes the likelihood or impact of a harmful event.",
+          "example": "A separate copy restored successfully during a drill"
+        }
+      ],
+      "case": "A booking team keeps its only appointment list on one laptop. The laptop fails.",
+      "diagnosis": "The immediate loss is access to bookings. A replacement device alone cannot recover the list. A tested independent copy reduces the outage.",
+      "task": "Write a risk entry naming the asset, failure event, business effect and one verification step.",
+      "solution": "Appointment records become unavailable after device failure. Restore a sample copy on a separate machine and confirm tomorrow’s bookings are readable."
+    },
+    {
+      "week": 2,
+      "title": "Access decisions",
+      "slug": "week-02-access-decisions",
+      "skills": [
+        {
+          "name": "Principal",
+          "definition": "The user or service requesting an operation.",
+          "example": "The reporting app acting under its own service identity"
+        },
+        {
+          "name": "Least privilege",
+          "definition": "Granting only the operations and scope required for the job.",
+          "example": "Read March files without permission to delete them"
+        },
+        {
+          "name": "Access review",
+          "definition": "Comparing current grants with present responsibilities and removing expired needs.",
+          "example": "Confirm after month-end that temporary access has expired"
+        }
+      ],
+      "case": "A temporary analyst needs to read March reports. A team group also permits deletion across the year.",
+      "diagnosis": "Direct read permission cannot narrow a broader inherited grant. Inspect group membership and inherited scope together.",
+      "task": "Draw a permission matrix for a March reader and a report publisher. Include a negative test.",
+      "solution": "The reader can view March and cannot delete or read April. The publisher can create reports within the assigned scope. Test each identity separately."
+    },
+    {
+      "week": 3,
+      "title": "Identity protection",
+      "slug": "week-03-identity-protection",
+      "skills": [
+        {
+          "name": "Authentication",
+          "definition": "Establishing who is making a request.",
+          "example": "Verify a sign-in using the registered identity provider"
+        },
+        {
+          "name": "Authorisation",
+          "definition": "Deciding what an established identity can do.",
+          "example": "Compare the employee’s role with the payroll access list"
+        },
+        {
+          "name": "Multifactor authentication",
+          "definition": "Requiring evidence from separate factor categories, such as a device and a PIN.",
+          "example": "Require a registered device and knowledge of its unlock PIN"
+        }
+      ],
+      "case": "A signed-in employee is refused access to payroll but can read the staff handbook.",
+      "diagnosis": "Successful sign-in supports identity verification. Check department membership and the payroll grant before investigating credentials.",
+      "task": "Compare a refused login with a refused payroll read. List evidence for each support ticket.",
+      "solution": "Inspect sign-in outcome and factor prompts for the first. For the second record identity, target resource, action and applicable policy. Never collect passwords."
+    },
+    {
+      "week": 4,
+      "title": "Information handling",
+      "slug": "week-04-information-handling",
+      "skills": [
+        {
+          "name": "Classification",
+          "definition": "Assigning handling rules according to sensitivity and business impact.",
+          "example": "Mark the source export as confidential customer information"
+        },
+        {
+          "name": "Minimisation",
+          "definition": "Collecting only data needed for a defined purpose.",
+          "example": "Remove names and addresses before producing monthly totals"
+        },
+        {
+          "name": "Retention",
+          "definition": "Keeping records for an agreed period and reviewing disposal requirements.",
+          "example": "Set a review date for deleting the temporary training copy"
+        }
+      ],
+      "case": "A training export includes customer names, full addresses and purchase dates. The exercise needs monthly totals.",
+      "diagnosis": "Removing a name alone can leave identifying combinations. Aggregate before exporting and review small groups.",
+      "task": "Design the smallest training table for comparing monthly order volumes.",
+      "solution": "Use month and order count. Document the source owner and expiry date. Check that no customer-level fields or hidden tabs remain."
+    },
+    {
+      "week": 5,
+      "title": "Endpoint inventory",
+      "slug": "week-05-endpoint-inventory",
+      "skills": [
+        {
+          "name": "Inventory",
+          "definition": "A record of devices, owners, software and last contact.",
+          "example": "A device register shows the last contact time for all 100 laptops"
+        },
+        {
+          "name": "Baseline",
+          "definition": "The approved settings against which observed configuration is compared.",
+          "example": "The agreed device standard requires an active screen lock"
+        },
+        {
+          "name": "Exception",
+          "definition": "A documented deviation with justification, owner and review date.",
+          "example": "A specialist device has a documented exemption until Friday"
+        }
+      ],
+      "case": "Of 100 laptops, 88 report compliant, 7 fail and 5 have no recent data.",
+      "diagnosis": "Missing reports are unknown. Reporting only on connected devices inflates apparent fleet coverage.",
+      "task": "Calculate confirmed compliance and draft separate actions for the two unresolved groups.",
+      "solution": "88% of the fleet is confirmed compliant. Remediate seven known failures and investigate five missing check-ins before reporting a new total."
+    },
+    {
+      "week": 6,
+      "title": "Patch planning",
+      "slug": "week-06-patch-planning",
+      "skills": [
+        {
+          "name": "Exposure",
+          "definition": "The extent to which an affected component can encounter a relevant threat.",
+          "example": "An affected component handles external submissions all day"
+        },
+        {
+          "name": "Pilot group",
+          "definition": "A representative subset that receives a change before wider deployment.",
+          "example": "Ten devices cover the different operating systems used by staff"
+        },
+        {
+          "name": "Rollback criterion",
+          "definition": "A measurable condition that triggers restoration of the previous safe state.",
+          "example": "Pause and restore the approved version if a critical app stops opening"
+        }
+      ],
+      "case": "Two of ten pilot devices lose access to a required application after an update.",
+      "diagnosis": "Stop expansion while comparing the affected versions and business impact. Review temporary protections with the service owner.",
+      "task": "Write an acceptance gate for the next pilot and a recovery check.",
+      "solution": "Require successful login, application launch and file access on every supported configuration. Restore affected test devices through the approved recovery path and repeat the checks."
+    },
+    {
+      "week": 7,
+      "title": "Security event records",
+      "slug": "week-07-security-event-records",
+      "skills": [
+        {
+          "name": "Event",
+          "definition": "A timestamped observation from a system.",
+          "example": "A monitoring record shows the last device check-in at 09:10"
+        },
+        {
+          "name": "Correlation",
+          "definition": "Connecting records using shared identifiers and consistent time references.",
+          "example": "Match application and device records using the same activity ID"
+        },
+        {
+          "name": "Telemetry gap",
+          "definition": "A period or source for which expected observations are missing.",
+          "example": "Expected minute-by-minute reports disappear after 09:10"
+        }
+      ],
+      "case": "An endpoint stops sending logs at 09:10. A service error occurs at 09:18. Other sources continue.",
+      "diagnosis": "The gap limits what can be concluded about the endpoint. It does not establish the endpoint caused the error.",
+      "task": "Build a timeline distinguishing observed events from unknown activity.",
+      "solution": "Record the last heartbeat at 09:10 and service error at 09:18. Mark the intervening period unknown. Compare collector health and local event availability."
+    },
+    {
+      "week": 8,
+      "title": "SOC triage",
+      "slug": "week-08-soc-triage",
+      "skills": [
+        {
+          "name": "Alert",
+          "definition": "A rule or model output requesting investigation.",
+          "example": "A monitoring notification reports an unexpected service failure"
+        },
+        {
+          "name": "Incident",
+          "definition": "A set of related events requiring coordinated assessment or response.",
+          "example": "One case brings the outage and related reports under a response lead"
+        },
+        {
+          "name": "Severity",
+          "definition": "The expected harm if the reported activity is confirmed.",
+          "example": "A failure blocking all orders warrants greater urgency than one delayed export"
+        }
+      ],
+      "case": "A review queue has forty duplicate workstation alerts and one reported outage of a critical system.",
+      "diagnosis": "Count unique affected services and assess business impact alongside confidence. Raw alert volume gives little indication of harm.",
+      "task": "Write a handover for the next analyst with priority and uncertainty.",
+      "solution": "Prioritise validating the outage and affected users. Group the duplicates by device and time while retaining original evidence. Assign owners and next review times."
+    },
+    {
+      "week": 9,
+      "title": "Microsoft Sentinel analysis",
+      "slug": "week-09-microsoft-sentinel-analysis",
+      "skills": [
+        {
+          "name": "Workspace",
+          "definition": "A boundary where selected log data can be stored and queried.",
+          "example": "Analysts query a collection of retained service logs with defined access"
+        },
+        {
+          "name": "Data connector",
+          "definition": "An integration that delivers events from a source into the monitoring environment.",
+          "example": "The integration imports sign-in records from the identity service"
+        },
+        {
+          "name": "Analytics rule",
+          "definition": "Logic that evaluates telemetry for conditions worth investigating.",
+          "example": "A scheduled condition creates an alert when source reporting stops"
+        }
+      ],
+      "case": "A fictional sign-in table contains 8 Success rows, 3 Failure rows and 1 blank Result. A chart shows only 11 records.",
+      "diagnosis": "Check source ingestion and grouping filters. Missing values may have been dropped when the chart grouped outcomes.",
+      "task": "Draft a KQL summary for a sample table called PracticeLog with a string Result column.",
+      "solution": "PracticeLog followed by a pipe and summarize Events=count() by Result gives counts by outcome. Retain the blank group and reconcile all 12 rows."
+    },
+    {
+      "week": 10,
+      "title": "Incident response",
+      "slug": "week-10-incident-response",
+      "skills": [
+        {
+          "name": "Containment",
+          "definition": "Limiting the scope of ongoing harm while preserving evidence.",
+          "example": "The team separates the affected workstation from shared services"
+        },
+        {
+          "name": "Recovery",
+          "definition": "Returning a service to verified normal operation.",
+          "example": "The owner confirms required files open on a trusted replacement"
+        },
+        {
+          "name": "Chain of custody",
+          "definition": "A record of who handled evidence, when and for what purpose.",
+          "example": "An evidence register records the collector, handover time and recipient"
+        }
+      ],
+      "case": "A managed workstation is isolated under an approved playbook. The affected team still cannot access its files.",
+      "diagnosis": "Isolation limits risk but business recovery also needs a trusted working environment and verified data.",
+      "task": "Create a response timeline with roles, decision records and release criteria.",
+      "solution": "Record incident lead, evidence custodian and service owner. Document isolation approval, restoration on a trusted device and the owner’s successful file check."
+    },
+    {
+      "week": 11,
+      "title": "Resilience testing",
+      "slug": "week-11-resilience-testing",
+      "skills": [
+        {
+          "name": "Recovery point objective",
+          "definition": "Maximum tolerable loss of recent data measured in time.",
+          "example": "A team accepts losing at most fifteen minutes of changes"
+        },
+        {
+          "name": "Recovery time objective",
+          "definition": "Target elapsed time to restore agreed service.",
+          "example": "Customers must regain service within forty-five minutes"
+        },
+        {
+          "name": "Restore test",
+          "definition": "A controlled exercise proving recovered data supports real operations.",
+          "example": "A rehearsal checks whether yesterday’s copy can actually be used"
+        }
+      ],
+      "case": "An outage starts at 11:00. The latest usable record is 10:40. Users resume at 11:35.",
+      "diagnosis": "There is a 20-minute data gap and a 35-minute recovery. The two measurements require different improvements.",
+      "task": "Assess a 15-minute data loss target and a 45-minute recovery target.",
+      "solution": "Data loss misses the target by five minutes. Recovery meets it with ten minutes spare. Test more frequent usable recovery points."
+    },
+    {
+      "week": 12,
+      "title": "Security review board",
+      "slug": "week-12-security-review-board",
+      "skills": [
+        {
+          "name": "Residual risk",
+          "definition": "Risk remaining after safeguards operate.",
+          "example": "Four devices still have no demonstrated recovery path"
+        },
+        {
+          "name": "Risk owner",
+          "definition": "The person accountable for deciding how a risk is managed.",
+          "example": "The operations director accepts responsibility for deciding the next step"
+        },
+        {
+          "name": "Assurance evidence",
+          "definition": "Records demonstrating that a control works in practice.",
+          "example": "A dated drill record shows which restored files opened successfully"
+        }
+      ],
+      "case": "A team reports all 50 devices backed up. A drill retrieves files from 46. Four cannot be restored.",
+      "diagnosis": "Successful backup jobs measure activity. Only the drill establishes observed recoverability for this sample.",
+      "task": "Prepare a one-page management report covering exposure, evidence, action and retest.",
+      "solution": "46 of 50 restores succeeded, giving 92%. Assign the four failures to named service owners, investigate causes and repeat with a real file-open test. Record unresolved risk explicitly."
+    }
+  ]
+}
