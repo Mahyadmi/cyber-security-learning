@@ -28,7 +28,42 @@
       "case": "A booking team keeps its only appointment list on one laptop. The laptop fails.",
       "diagnosis": "The immediate loss is access to bookings. A replacement device alone cannot recover the list. A tested independent copy reduces the outage.",
       "task": "Write a risk entry naming the asset, failure event, business effect and one verification step.",
-      "solution": "Appointment records become unavailable after device failure. Restore a sample copy on a separate machine and confirm tomorrow’s bookings are readable."
+      "solution": "Appointment records become unavailable after device failure. Restore a sample copy on a separate machine and confirm tomorrow’s bookings are readable.",
+      "guide": {
+        "explanation": "Risk is how likely something bad is, combined with how much it would hurt. Start with what matters to the business, then ask what could happen to it, and only then choose a control.",
+        "table": {
+          "headings": [
+            "Question",
+            "This case"
+          ],
+          "rows": [
+            [
+              "What do we depend on?",
+              "The appointment list"
+            ],
+            [
+              "What could happen?",
+              "Laptop fails, is stolen or gets ransomware"
+            ],
+            [
+              "How bad?",
+              "No bookings visible, customers turned away"
+            ],
+            [
+              "Control",
+              "Copy kept elsewhere, and a restore test"
+            ],
+            [
+              "What is left?",
+              "Changes made since the last copy"
+            ]
+          ]
+        },
+        "example": "",
+        "mistake": "Buying a tool before naming the risk. A better antivirus does nothing for a broken disk.",
+        "question": "How do you decide which risks to fix first?",
+        "answer": "I look at impact and likelihood together. Something likely that would stop the business comes first. I'd write down who owns the risk and what is left after the fix."
+      }
     },
     {
       "week": 2,
@@ -54,7 +89,43 @@
       "case": "A temporary analyst needs to read March reports. A team group also permits deletion across the year.",
       "diagnosis": "Direct read permission cannot narrow a broader inherited grant. Inspect group membership and inherited scope together.",
       "task": "Draw a permission matrix for a March reader and a report publisher. Include a negative test.",
-      "solution": "The reader can view March and cannot delete or read April. The publisher can create reports within the assigned scope. Test each identity separately."
+      "solution": "The reader can view March and cannot delete or read April. The publisher can create reports within the assigned scope. Test each identity separately.",
+      "guide": {
+        "explanation": "Least privilege means the smallest access that lets someone do the job, for the shortest time needed. Work from the task: which data, which action, until when?",
+        "table": {
+          "headings": [
+            "Question",
+            "Analyst's answer",
+            "Access given"
+          ],
+          "rows": [
+            [
+              "Which data?",
+              "March reports",
+              "March folder only"
+            ],
+            [
+              "Which action?",
+              "Read",
+              "Read, no delete"
+            ],
+            [
+              "How long?",
+              "Two weeks",
+              "Expiry date set"
+            ],
+            [
+              "Who approved?",
+              "Report owner",
+              "Name on the ticket"
+            ]
+          ]
+        },
+        "example": "",
+        "mistake": "Adding the user to a team group because it is quicker. They receive everything the group can do, including deleting a year of files.",
+        "question": "What does least privilege mean in daily support work?",
+        "answer": "I give people only what the task needs, with approval, and I remove it afterwards. I also use a separate admin account, so my everyday account can't cause much damage."
+      }
     },
     {
       "week": 3,
@@ -80,7 +151,38 @@
       "case": "A signed-in employee is refused access to payroll but can read the staff handbook.",
       "diagnosis": "Successful sign-in supports identity verification. Check department membership and the payroll grant before investigating credentials.",
       "task": "Compare a refused login with a refused payroll read. List evidence for each support ticket.",
-      "solution": "Inspect sign-in outcome and factor prompts for the first. For the second record identity, target resource, action and applicable policy. Never collect passwords."
+      "solution": "Inspect sign-in outcome and factor prompts for the first. For the second record identity, target resource, action and applicable policy. Never collect passwords.",
+      "guide": {
+        "explanation": "Authentication asks \"who are you?\" and authorisation asks \"what may you do?\" MFA strengthens the first one only. If a person signs in but is refused a page, the identity check worked and a permission is missing.",
+        "table": {
+          "headings": [
+            "MFA method",
+            "Strength"
+          ],
+          "rows": [
+            [
+              "Passkey or security key",
+              "Strongest, resists phishing"
+            ],
+            [
+              "Authenticator app with number matching",
+              "Good"
+            ],
+            [
+              "Six-digit app code",
+              "Fair, can be phished"
+            ],
+            [
+              "Text message",
+              "Better than nothing"
+            ]
+          ]
+        },
+        "example": "",
+        "mistake": "Approving an unexpected MFA prompt to make it stop. An unexpected prompt can mean that someone already has the password.",
+        "question": "A user keeps getting MFA prompts they didn't ask for. What do you do?",
+        "answer": "I'd tell them to deny the prompts. I'd treat the password as stolen: reset it, revoke sessions, and check the sign-in log and mailbox rules. Then I'd report it as a security incident."
+      }
     },
     {
       "week": 4,
@@ -106,7 +208,43 @@
       "case": "A training export includes customer names, full addresses and purchase dates. The exercise needs monthly totals.",
       "diagnosis": "Removing a name alone can leave identifying combinations. Aggregate before exporting and review small groups.",
       "task": "Design the smallest training table for comparing monthly order volumes.",
-      "solution": "Use month and order count. Document the source owner and expiry date. Check that no customer-level fields or hidden tabs remain."
+      "solution": "Use month and order count. Document the source owner and expiry date. Check that no customer-level fields or hidden tabs remain.",
+      "guide": {
+        "explanation": "The safest data is data you do not hold. Before you share or store something, remove what the task does not need, label what remains, and decide when it will be deleted.",
+        "table": {
+          "headings": [
+            "Field",
+            "Needed for monthly totals?",
+            "Action"
+          ],
+          "rows": [
+            [
+              "Purchase month",
+              "Yes",
+              "Keep"
+            ],
+            [
+              "Amount",
+              "Yes",
+              "Keep"
+            ],
+            [
+              "Name",
+              "No",
+              "Remove"
+            ],
+            [
+              "Full address",
+              "No",
+              "Remove"
+            ]
+          ]
+        },
+        "example": "",
+        "mistake": "Hiding columns in a spreadsheet and sending it. Hidden data is still in the file. Delete the columns or export a new file.",
+        "question": "Someone asks for a full customer export for training. What would you say?",
+        "answer": "I'd ask what the training needs. If it's monthly totals, I'd offer those with no names or addresses. Under UK GDPR we should use only the personal data that's necessary."
+      }
     },
     {
       "week": 5,
@@ -132,7 +270,43 @@
       "case": "Of 100 laptops, 88 report compliant, 7 fail and 5 have no recent data.",
       "diagnosis": "Missing reports are unknown. Reporting only on connected devices inflates apparent fleet coverage.",
       "task": "Calculate confirmed compliance and draft separate actions for the two unresolved groups.",
-      "solution": "88% of the fleet is confirmed compliant. Remediate seven known failures and investigate five missing check-ins before reporting a new total."
+      "solution": "88% of the fleet is confirmed compliant. Remediate seven known failures and investigate five missing check-ins before reporting a new total.",
+      "guide": {
+        "explanation": "You cannot protect a device you do not know about. Compare lists from different places, such as Intune, antivirus and purchase records, and investigate anything that appears in only one of them.",
+        "table": {
+          "headings": [
+            "Group",
+            "Count",
+            "What to say"
+          ],
+          "rows": [
+            [
+              "Compliant",
+              "88",
+              "Confirmed good"
+            ],
+            [
+              "Failed",
+              "7",
+              "Needs fixing"
+            ],
+            [
+              "No recent data",
+              "5",
+              "Unknown, find them"
+            ],
+            [
+              "Total",
+              "100",
+              "88% confirmed, not 93%"
+            ]
+          ]
+        },
+        "example": "",
+        "mistake": "Approving exceptions with no end date. An exception needs a reason, an owner, a temporary protection and a review date.",
+        "question": "Your report shows 88% compliant. Is that good enough?",
+        "answer": "It means 88% are confirmed. I'd fix the 7 failures and look for the 5 silent devices, because one of those could be lost, reused or unprotected."
+      }
     },
     {
       "week": 6,
@@ -158,7 +332,38 @@
       "case": "Two of ten pilot devices lose access to a required application after an update.",
       "diagnosis": "Stop expansion while comparing the affected versions and business impact. Review temporary protections with the service owner.",
       "task": "Write an acceptance gate for the next pilot and a recovery check.",
-      "solution": "Require successful login, application launch and file access on every supported configuration. Restore affected test devices through the approved recovery path and repeat the checks."
+      "solution": "Require successful login, application launch and file access on every supported configuration. Restore affected test devices through the approved recovery path and repeat the checks.",
+      "guide": {
+        "explanation": "Patch quickly but in rings: a small test group, then a wider group, then everyone. Cyber Essentials requires high-risk and critical updates within 14 days, so the rings have to fit inside that time.",
+        "table": {
+          "headings": [
+            "Ring",
+            "Devices",
+            "Move on when"
+          ],
+          "rows": [
+            [
+              "1",
+              "IT team",
+              "No problems for 1 to 2 days"
+            ],
+            [
+              "2",
+              "About 10% from every department",
+              "Key apps confirmed working"
+            ],
+            [
+              "3",
+              "Everyone else",
+              "Failures being followed up"
+            ]
+          ]
+        },
+        "example": "",
+        "mistake": "Stopping all patching because two pilot devices broke. Pause that update for the affected app, look for a fix, and protect those devices another way meanwhile.",
+        "question": "An update breaks an app on two of ten test PCs. What next?",
+        "answer": "I'd pause the rollout and record what those two have in common. I'd remove the update there if needed and check with the vendor. I'd also keep the security deadline in view and plan a temporary protection."
+      }
     },
     {
       "week": 7,
@@ -184,7 +389,38 @@
       "case": "An endpoint stops sending logs at 09:10. A service error occurs at 09:18. Other sources continue.",
       "diagnosis": "The gap limits what can be concluded about the endpoint. It does not establish the endpoint caused the error.",
       "task": "Build a timeline distinguishing observed events from unknown activity.",
-      "solution": "Record the last heartbeat at 09:10 and service error at 09:18. Mark the intervening period unknown. Compare collector health and local event availability."
+      "solution": "Record the last heartbeat at 09:10 and service error at 09:18. Mark the intervening period unknown. Compare collector health and local event availability.",
+      "guide": {
+        "explanation": "An event is one record. Meaning comes from putting events in time order from several sources. Missing records matter too: silence from one machine may be a fault, or somebody turning logging off.",
+        "table": {
+          "headings": [
+            "Time",
+            "Source",
+            "Record"
+          ],
+          "rows": [
+            [
+              "09:10",
+              "Endpoint",
+              "Last log received"
+            ],
+            [
+              "09:18",
+              "Server",
+              "Service error"
+            ],
+            [
+              "09:20",
+              "Firewall",
+              "Still logging normally"
+            ]
+          ]
+        },
+        "example": "",
+        "mistake": "Comparing times without checking time zones. One system may log in UTC and another in local time, which differs by an hour in British summer.",
+        "question": "A computer stops sending logs. What could that mean?",
+        "answer": "It could be switched off, offline, or have a broken agent. It could also be tampering. I'd check whether it's online and what other sources saw at that time, and I wouldn't assume either answer."
+      }
     },
     {
       "week": 8,
@@ -210,7 +446,38 @@
       "case": "A review queue has forty duplicate workstation alerts and one reported outage of a critical system.",
       "diagnosis": "Count unique affected services and assess business impact alongside confidence. Raw alert volume gives little indication of harm.",
       "task": "Write a handover for the next analyst with priority and uncertainty.",
-      "solution": "Prioritise validating the outage and affected users. Group the duplicates by device and time while retaining original evidence. Assign owners and next review times."
+      "solution": "Prioritise validating the outage and affected users. Group the duplicates by device and time while retaining original evidence. Assign owners and next review times.",
+      "guide": {
+        "explanation": "Triage is deciding what needs attention first. Forty copies of one low alert are one piece of work. One outage of a critical system comes first, even though it is a single line in the queue.",
+        "table": {
+          "headings": [
+            "Question",
+            "Raises priority when"
+          ],
+          "rows": [
+            [
+              "What is affected?",
+              "Critical system or admin account"
+            ],
+            [
+              "Is it still happening?",
+              "Yes"
+            ],
+            [
+              "How far has it spread?",
+              "More than one user or device"
+            ],
+            [
+              "Is it real?",
+              "A second source confirms it"
+            ]
+          ]
+        },
+        "example": "",
+        "mistake": "Closing an alert as a false positive without writing why. The next analyst has to start again, and a real pattern can be missed.",
+        "question": "How would you handle a queue with 40 alerts?",
+        "answer": "I'd group the duplicates first, then sort by impact. A critical outage goes first. I'd check whether each group is real, write my reasoning, and escalate early if it's beyond my level."
+      }
     },
     {
       "week": 9,
@@ -236,7 +503,38 @@
       "case": "A fictional sign-in table contains 8 Success rows, 3 Failure rows and 1 blank Result. A chart shows only 11 records.",
       "diagnosis": "Check source ingestion and grouping filters. Missing values may have been dropped when the chart grouped outcomes.",
       "task": "Draft a KQL summary for a sample table called PracticeLog with a string Result column.",
-      "solution": "PracticeLog followed by a pipe and summarize Events=count() by Result gives counts by outcome. Retain the blank group and reconcile all 12 rows."
+      "solution": "PracticeLog followed by a pipe and summarize Events=count() by Result gives counts by outcome. Retain the blank group and reconcile all 12 rows.",
+      "guide": {
+        "explanation": "Sentinel collects logs in a workspace and searches them with KQL. Before trusting a chart, count the rows. A filter that quietly drops blank values can hide the very records you need.",
+        "table": {
+          "headings": [
+            "Result",
+            "Rows"
+          ],
+          "rows": [
+            [
+              "Success",
+              "8"
+            ],
+            [
+              "Failure",
+              "3"
+            ],
+            [
+              "Blank",
+              "1"
+            ],
+            [
+              "Total",
+              "12, but the chart shows 11"
+            ]
+          ]
+        },
+        "example": "SigninLogs\n| where TimeGenerated > ago(1d)\n| extend Outcome = iff(isempty(ResultType), \"Unknown\", iff(ResultType == \"0\", \"Success\", \"Failure\"))\n| summarize Count = count() by Outcome",
+        "mistake": "Writing a rule that fires on every failed sign-in. People mistype passwords all day. Look for a pattern, such as many failures followed by a success.",
+        "question": "What is a SIEM?",
+        "answer": "It's a system that collects logs from many places, lets you search them together and raises alerts. Microsoft Sentinel is one example. It helps you see a pattern that no single system would show."
+      }
     },
     {
       "week": 10,
@@ -262,7 +560,42 @@
       "case": "A managed workstation is isolated under an approved playbook. The affected team still cannot access its files.",
       "diagnosis": "Isolation limits risk but business recovery also needs a trusted working environment and verified data.",
       "task": "Create a response timeline with roles, decision records and release criteria.",
-      "solution": "Record incident lead, evidence custodian and service owner. Document isolation approval, restoration on a trusted device and the owner’s successful file check."
+      "solution": "Record incident lead, evidence custodian and service owner. Document isolation approval, restoration on a trusted device and the owner’s successful file check.",
+      "guide": {
+        "explanation": "A common order is prepare, detect, contain, remove the cause, recover, and learn. Containing the problem is not the end: the team still needs its files back, and you need to keep the evidence.",
+        "table": {
+          "headings": [
+            "Stage",
+            "Action on the isolated PC"
+          ],
+          "rows": [
+            [
+              "Contain",
+              "Isolate it from the network, leave it powered on"
+            ],
+            [
+              "Preserve",
+              "Record who did what and when"
+            ],
+            [
+              "Remove",
+              "Rebuild or clean by the approved process"
+            ],
+            [
+              "Recover",
+              "Restore files from a known good copy"
+            ],
+            [
+              "Learn",
+              "Fix how it got in"
+            ]
+          ]
+        },
+        "example": "",
+        "mistake": "Wiping the machine at once. You may lose the evidence that shows how it happened and who else is affected.",
+        "question": "A user clicked a phishing link and typed their password. What do you do?",
+        "answer": "I'd reset the password, revoke sessions and check MFA methods, sign-ins and mailbox rules. I'd find out who else got the message, have it removed, report it by our process and thank the user for telling us."
+      }
     },
     {
       "week": 11,
@@ -288,7 +621,43 @@
       "case": "An outage starts at 11:00. The latest usable record is 10:40. Users resume at 11:35.",
       "diagnosis": "There is a 20-minute data gap and a 35-minute recovery. The two measurements require different improvements.",
       "task": "Assess a 15-minute data loss target and a 45-minute recovery target.",
-      "solution": "Data loss misses the target by five minutes. Recovery meets it with ten minutes spare. Test more frequent usable recovery points."
+      "solution": "Data loss misses the target by five minutes. Recovery meets it with ten minutes spare. Test more frequent usable recovery points.",
+      "guide": {
+        "explanation": "RPO is how much data you can afford to lose, measured in time. RTO is how long you can afford to be down. Measure both in a real test, because a backup that has never been restored is only a hope.",
+        "table": {
+          "headings": [
+            "Measure",
+            "Times",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Data lost",
+              "10:40 to 11:00",
+              "20 minutes"
+            ],
+            [
+              "Downtime",
+              "11:00 to 11:35",
+              "35 minutes"
+            ],
+            [
+              "Example RPO target, 30 min",
+              "20 is less than 30",
+              "Met"
+            ],
+            [
+              "Example RTO target, 30 min",
+              "35 is more than 30",
+              "Missed"
+            ]
+          ]
+        },
+        "example": "",
+        "mistake": "Keeping the only backup on the same network with the same admin password. Ransomware can reach it too. Keep one copy offline or locked against changes.",
+        "question": "What is the difference between RPO and RTO?",
+        "answer": "RPO is about data: how far back we'd go. RTO is about time: how long until people are working again. If the last good copy was 10:40 and we failed at 11:00, we lost 20 minutes of data."
+      }
     },
     {
       "week": 12,
@@ -314,7 +683,43 @@
       "case": "A team reports all 50 devices backed up. A drill retrieves files from 46. Four cannot be restored.",
       "diagnosis": "Successful backup jobs measure activity. Only the drill establishes observed recoverability for this sample.",
       "task": "Prepare a one-page management report covering exposure, evidence, action and retest.",
-      "solution": "46 of 50 restores succeeded, giving 92%. Assign the four failures to named service owners, investigate causes and repeat with a real file-open test. Record unresolved risk explicitly."
+      "solution": "46 of 50 restores succeeded, giving 92%. Assign the four failures to named service owners, investigate causes and repeat with a real file-open test. Record unresolved risk explicitly.",
+      "guide": {
+        "explanation": "A review board wants evidence, not confidence. \"All 50 devices are backed up\" is a claim. \"46 of 50 restored successfully on this date\" is evidence, and it shows that 4 are at risk.",
+        "table": {
+          "headings": [
+            "Item",
+            "Weak",
+            "Strong"
+          ],
+          "rows": [
+            [
+              "Claim",
+              "Backups are fine",
+              "46 of 50 restored, 92%"
+            ],
+            [
+              "Risk",
+              "Some issues",
+              "4 devices cannot be recovered"
+            ],
+            [
+              "Owner",
+              "IT",
+              "A named person"
+            ],
+            [
+              "Date",
+              "Soon",
+              "Retest on an agreed date"
+            ]
+          ]
+        },
+        "example": "",
+        "mistake": "Letting IT accept a business risk alone. The person who owns the service should decide, because they live with the result.",
+        "question": "How would you present a security risk to a manager?",
+        "answer": "In plain words: what could happen, how likely it is, what it would cost, and two options with my recommendation. I'd bring evidence, such as test results, and ask who will own what is left."
+      }
     }
   ]
 }
